@@ -1,0 +1,608 @@
+[package]
+name = "scivex-examples"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+scivex = { version = "0.1", features = ["full", "gpu"] }
+scivex-io = { version = "0.1", features = ["json", "parquet", "npy"] }
+
+# --- Existing examples ---
+
+[[bin]]
+name = "tensor_basics"
+path = "src/bin/tensor_basics.rs"
+
+[[bin]]
+name = "tensor_reshape"
+path = "src/bin/tensor_reshape.rs"
+
+[[bin]]
+name = "linalg_blas"
+path = "src/bin/linalg_blas.rs"
+
+[[bin]]
+name = "linalg_decomp"
+path = "src/bin/linalg_decomp.rs"
+
+[[bin]]
+name = "linalg_qr"
+path = "src/bin/linalg_qr.rs"
+
+[[bin]]
+name = "linalg_advanced"
+path = "src/bin/linalg_advanced.rs"
+
+[[bin]]
+name = "fft_basics"
+path = "src/bin/fft_basics.rs"
+
+[[bin]]
+name = "random_basics"
+path = "src/bin/random_basics.rs"
+
+[[bin]]
+name = "math_sort_sparse"
+path = "src/bin/math_sort_sparse.rs"
+
+[[bin]]
+name = "dataframe_basics"
+path = "src/bin/dataframe_basics.rs"
+
+# --- Stats examples ---
+
+[[bin]]
+name = "stats_descriptive"
+path = "src/bin/stats_descriptive.rs"
+
+[[bin]]
+name = "stats_distributions"
+path = "src/bin/stats_distributions.rs"
+
+[[bin]]
+name = "stats_hypothesis"
+path = "src/bin/stats_hypothesis.rs"
+
+[[bin]]
+name = "stats_correlation"
+path = "src/bin/stats_correlation.rs"
+
+# --- ML examples ---
+
+[[bin]]
+name = "ml_linear_models"
+path = "src/bin/ml_linear_models.rs"
+
+[[bin]]
+name = "ml_trees"
+path = "src/bin/ml_trees.rs"
+
+[[bin]]
+name = "ml_clustering"
+path = "src/bin/ml_clustering.rs"
+
+[[bin]]
+name = "ml_pipeline"
+path = "src/bin/ml_pipeline.rs"
+
+# --- NN examples ---
+
+[[bin]]
+name = "nn_autograd_basics"
+path = "src/bin/nn_autograd_basics.rs"
+
+[[bin]]
+name = "nn_layers"
+path = "src/bin/nn_layers.rs"
+
+[[bin]]
+name = "nn_training"
+path = "src/bin/nn_training.rs"
+
+# --- Optim examples ---
+
+[[bin]]
+name = "optim_root_finding"
+path = "src/bin/optim_root_finding.rs"
+
+[[bin]]
+name = "optim_minimize"
+path = "src/bin/optim_minimize.rs"
+
+[[bin]]
+name = "optim_integration"
+path = "src/bin/optim_integration.rs"
+
+# --- Signal examples ---
+
+[[bin]]
+name = "signal_filtering"
+path = "src/bin/signal_filtering.rs"
+
+[[bin]]
+name = "signal_spectral"
+path = "src/bin/signal_spectral.rs"
+
+# --- Image examples ---
+
+[[bin]]
+name = "image_transforms"
+path = "src/bin/image_transforms.rs"
+
+[[bin]]
+name = "image_filters"
+path = "src/bin/image_filters.rs"
+
+# --- Graph examples ---
+
+[[bin]]
+name = "graph_basics"
+path = "src/bin/graph_basics.rs"
+
+[[bin]]
+name = "graph_algorithms"
+path = "src/bin/graph_algorithms.rs"
+
+# --- NLP examples ---
+
+[[bin]]
+name = "nlp_tokenization"
+path = "src/bin/nlp_tokenization.rs"
+
+[[bin]]
+name = "nlp_vectorize"
+path = "src/bin/nlp_vectorize.rs"
+
+# --- Sym examples ---
+
+[[bin]]
+name = "sym_expressions"
+path = "src/bin/sym_expressions.rs"
+
+[[bin]]
+name = "sym_calculus"
+path = "src/bin/sym_calculus.rs"
+
+# --- IO examples ---
+
+[[bin]]
+name = "io_csv"
+path = "src/bin/io_csv.rs"
+
+[[bin]]
+name = "io_json"
+path = "src/bin/io_json.rs"
+
+# --- Viz examples ---
+
+[[bin]]
+name = "viz_plotting"
+path = "src/bin/viz_plotting.rs"
+
+# --- RL examples ---
+
+[[bin]]
+name = "rl_cartpole"
+path = "src/bin/rl_cartpole.rs"
+
+[[bin]]
+name = "rl_dqn"
+path = "src/bin/rl_dqn.rs"
+
+[[bin]]
+name = "rl_mountain_car"
+path = "src/bin/rl_mountain_car.rs"
+
+# --- New Frame examples ---
+
+[[bin]]
+name = "frame_groupby"
+path = "src/bin/frame_groupby.rs"
+
+[[bin]]
+name = "frame_joins"
+path = "src/bin/frame_joins.rs"
+
+[[bin]]
+name = "frame_filter_sort"
+path = "src/bin/frame_filter_sort.rs"
+
+# --- New Viz examples ---
+
+[[bin]]
+name = "viz_bar_histogram"
+path = "src/bin/viz_bar_histogram.rs"
+
+[[bin]]
+name = "viz_subplots"
+path = "src/bin/viz_subplots.rs"
+
+# --- New ML examples ---
+
+[[bin]]
+name = "ml_svm"
+path = "src/bin/ml_svm.rs"
+
+[[bin]]
+name = "ml_pca"
+path = "src/bin/ml_pca.rs"
+
+[[bin]]
+name = "ml_metrics"
+path = "src/bin/ml_metrics.rs"
+
+[[bin]]
+name = "ml_train_test"
+path = "src/bin/ml_train_test.rs"
+
+# --- New NN examples ---
+
+[[bin]]
+name = "nn_adam_optimizer"
+path = "src/bin/nn_adam_optimizer.rs"
+
+# --- New Image examples ---
+
+[[bin]]
+name = "image_color_morph"
+path = "src/bin/image_color_morph.rs"
+
+[[bin]]
+name = "image_drawing"
+path = "src/bin/image_drawing.rs"
+
+# --- New Graph examples ---
+
+[[bin]]
+name = "graph_mst"
+path = "src/bin/graph_mst.rs"
+
+[[bin]]
+name = "graph_advanced"
+path = "src/bin/graph_advanced.rs"
+
+# --- New NLP examples ---
+
+[[bin]]
+name = "nlp_sentiment"
+path = "src/bin/nlp_sentiment.rs"
+
+[[bin]]
+name = "nlp_embeddings"
+path = "src/bin/nlp_embeddings.rs"
+
+# --- New Sym examples ---
+
+[[bin]]
+name = "sym_integration"
+path = "src/bin/sym_integration.rs"
+
+[[bin]]
+name = "sym_solving"
+path = "src/bin/sym_solving.rs"
+
+# --- New Signal examples ---
+
+[[bin]]
+name = "signal_windows"
+path = "src/bin/signal_windows.rs"
+
+[[bin]]
+name = "signal_mfcc"
+path = "src/bin/signal_mfcc.rs"
+
+# --- New Stats examples ---
+
+[[bin]]
+name = "stats_regression"
+path = "src/bin/stats_regression.rs"
+
+[[bin]]
+name = "stats_timeseries"
+path = "src/bin/stats_timeseries.rs"
+
+[[bin]]
+name = "stats_bayesian"
+path = "src/bin/stats_bayesian.rs"
+
+[[bin]]
+name = "stats_survival"
+path = "src/bin/stats_survival.rs"
+
+[[bin]]
+name = "stats_glm"
+path = "src/bin/stats_glm.rs"
+
+[[bin]]
+name = "stats_forecasting"
+path = "src/bin/stats_forecasting.rs"
+
+# --- New Optim examples ---
+
+[[bin]]
+name = "optim_ode"
+path = "src/bin/optim_ode.rs"
+
+[[bin]]
+name = "optim_interpolation"
+path = "src/bin/optim_interpolation.rs"
+
+[[bin]]
+name = "optim_curve_fit"
+path = "src/bin/optim_curve_fit.rs"
+
+[[bin]]
+name = "optim_linprog"
+path = "src/bin/optim_linprog.rs"
+
+[[bin]]
+name = "optim_pde"
+path = "src/bin/optim_pde.rs"
+
+# --- New ML examples (batch 2) ---
+
+[[bin]]
+name = "ml_neighbors"
+path = "src/bin/ml_neighbors.rs"
+
+[[bin]]
+name = "ml_ensemble"
+path = "src/bin/ml_ensemble.rs"
+
+[[bin]]
+name = "ml_preprocessing"
+path = "src/bin/ml_preprocessing.rs"
+
+[[bin]]
+name = "ml_cross_validation"
+path = "src/bin/ml_cross_validation.rs"
+
+# --- New NN examples ---
+
+[[bin]]
+name = "nn_conv"
+path = "src/bin/nn_conv.rs"
+
+# --- New IO examples ---
+
+[[bin]]
+name = "io_parquet"
+path = "src/bin/io_parquet.rs"
+
+[[bin]]
+name = "io_npy"
+path = "src/bin/io_npy.rs"
+
+# --- Integration examples ---
+
+[[bin]]
+name = "integration_data_analysis"
+path = "src/bin/integration_data_analysis.rs"
+
+[[bin]]
+name = "integration_ml_pipeline"
+path = "src/bin/integration_ml_pipeline.rs"
+
+[[bin]]
+name = "integration_signal_analysis"
+path = "src/bin/integration_signal_analysis.rs"
+
+[[bin]]
+name = "integration_nn_classification"
+path = "src/bin/integration_nn_classification.rs"
+
+# --- New batch: NN, Stats, Viz, NLP ---
+
+[[bin]]
+name = "nn_loss_functions"
+path = "src/bin/nn_loss_functions.rs"
+
+[[bin]]
+name = "nn_schedulers"
+path = "src/bin/nn_schedulers.rs"
+
+[[bin]]
+name = "stats_kalman"
+path = "src/bin/stats_kalman.rs"
+
+[[bin]]
+name = "viz_scatter"
+path = "src/bin/viz_scatter.rs"
+
+[[bin]]
+name = "nlp_word2vec"
+path = "src/bin/nlp_word2vec.rs"
+
+[[bin]]
+name = "nlp_tfidf"
+path = "src/bin/nlp_tfidf.rs"
+
+[[bin]]
+name = "nlp_similarity"
+path = "src/bin/nlp_similarity.rs"
+
+[[bin]]
+name = "nlp_stemming"
+path = "src/bin/nlp_stemming.rs"
+
+[[bin]]
+name = "sym_polynomial"
+path = "src/bin/sym_polynomial.rs"
+
+[[bin]]
+name = "graph_centrality"
+path = "src/bin/graph_centrality.rs"
+
+[[bin]]
+name = "graph_shortest_path"
+path = "src/bin/graph_shortest_path.rs"
+
+[[bin]]
+name = "nn_rnn"
+path = "src/bin/nn_rnn.rs"
+
+[[bin]]
+name = "nn_embedding"
+path = "src/bin/nn_embedding.rs"
+
+[[bin]]
+name = "viz_heatmap"
+path = "src/bin/viz_heatmap.rs"
+
+[[bin]]
+name = "nlp_pos_tagging"
+path = "src/bin/nlp_pos_tagging.rs"
+
+[[bin]]
+name = "nlp_ner"
+path = "src/bin/nlp_ner.rs"
+
+[[bin]]
+name = "nlp_lda"
+path = "src/bin/nlp_lda.rs"
+
+[[bin]]
+name = "nn_attention"
+path = "src/bin/nn_attention.rs"
+
+[[bin]]
+name = "viz_pie_box"
+path = "src/bin/viz_pie_box.rs"
+
+[[bin]]
+name = "viz_area_contour"
+path = "src/bin/viz_area_contour.rs"
+
+[[bin]]
+name = "graph_connectivity"
+path = "src/bin/graph_connectivity.rs"
+
+[[bin]]
+name = "rl_gridworld"
+path = "src/bin/rl_gridworld.rs"
+
+[[bin]]
+name = "nn_data_loader"
+path = "src/bin/nn_data_loader.rs"
+
+[[bin]]
+name = "nn_init"
+path = "src/bin/nn_init.rs"
+
+[[bin]]
+name = "image_morphology"
+path = "src/bin/image_morphology.rs"
+
+[[bin]]
+name = "sym_equations"
+path = "src/bin/sym_equations.rs"
+
+[[bin]]
+name = "image_histogram"
+path = "src/bin/image_histogram.rs"
+
+[[bin]]
+name = "image_draw"
+path = "src/bin/image_draw.rs"
+
+[[bin]]
+name = "viz_violin"
+path = "src/bin/viz_violin.rs"
+
+[[bin]]
+name = "viz_joint_plot"
+path = "src/bin/viz_joint_plot.rs"
+
+[[bin]]
+name = "nn_sequential"
+path = "src/bin/nn_sequential.rs"
+
+[[bin]]
+name = "nn_optimizers"
+path = "src/bin/nn_optimizers.rs"
+
+[[bin]]
+name = "viz_pair_plot"
+path = "src/bin/viz_pair_plot.rs"
+
+[[bin]]
+name = "graph_flow"
+path = "src/bin/graph_flow.rs"
+
+[[bin]]
+name = "signal_resample"
+path = "src/bin/signal_resample.rs"
+
+[[bin]]
+name = "integration_eda"
+path = "src/bin/integration_eda.rs"
+
+# --- New examples ---
+
+[[bin]]
+name = "image_color"
+path = "src/bin/image_color.rs"
+
+[[bin]]
+name = "image_segment"
+path = "src/bin/image_segment.rs"
+
+[[bin]]
+name = "nn_save_load"
+path = "src/bin/nn_save_load.rs"
+
+[[bin]]
+name = "rl_replay_buffer"
+path = "src/bin/rl_replay_buffer.rs"
+
+# --- Signal examples (new batch) ---
+
+[[bin]]
+name = "signal_wavelet"
+path = "src/bin/signal_wavelet.rs"
+
+[[bin]]
+name = "signal_peaks"
+path = "src/bin/signal_peaks.rs"
+
+[[bin]]
+name = "signal_noise_reduction"
+path = "src/bin/signal_noise_reduction.rs"
+
+# --- Sym example (new) ---
+
+[[bin]]
+name = "sym_taylor"
+path = "src/bin/sym_taylor.rs"
+
+# --- Core example (new) ---
+
+[[bin]]
+name = "core_indexing"
+path = "src/bin/core_indexing.rs"
+
+# --- ML example (new) ---
+
+[[bin]]
+name = "ml_gradient_boosting"
+path = "src/bin/ml_gradient_boosting.rs"
+
+# --- GPU examples ---
+
+[[bin]]
+name = "gpu_basics"
+path = "src/bin/gpu_basics.rs"
+
+[[bin]]
+name = "gpu_arithmetic"
+path = "src/bin/gpu_arithmetic.rs"
+
+[[bin]]
+name = "gpu_matmul"
+path = "src/bin/gpu_matmul.rs"
+
+[[bin]]
+name = "gpu_neural_net"
+path = "src/bin/gpu_neural_net.rs"
