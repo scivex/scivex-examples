@@ -1,0 +1,68 @@
+name: Examples CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  rust-examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build all examples
+        run: cargo build --release
+
+      - name: Run Rust examples (fast subset)
+        run: |
+          PASS=0; FAIL=0; SKIP=0
+          # Skip known-slow examples (>15s on CI)
+          SLOW="sym_polynomial sym_solving viz_bar_histogram viz_heatmap viz_pie_box viz_subplots viz_violin"
+          for bin in $(find target/release -maxdepth 1 -type f -executable ! -name '*.d' | sort); do
+            name=$(basename "$bin")
+            if echo "$SLOW" | grep -qw "$name"; then
+              SKIP=$((SKIP+1))
+              continue
+            fi
+            if timeout 30 "$bin" > /dev/null 2>&1; then
+              PASS=$((PASS+1))
+            else
+              FAIL=$((FAIL+1))
+              echo "FAIL: $name"
+              timeout 30 "$bin" 2>&1 | tail -5
+            fi
+          done
+          echo "PASS=$PASS FAIL=$FAIL SKIP=$SKIP"
+          [ "$FAIL" -eq 0 ] || exit 1
+
+  python-examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pyscivex
+        run: pip install pyscivex
+
+      - name: Run all Python examples
+        run: |
+          PASS=0; FAIL=0
+          for f in $(find python -name "*.py" | sort); do
+            if timeout 60 python3 "$f" > /dev/null 2>&1; then
+              PASS=$((PASS+1))
+            else
+              FAIL=$((FAIL+1))
+              echo "FAIL: $f"
+              timeout 60 python3 "$f" 2>&1 | tail -3
+            fi
+          done
+          echo "PASS=$PASS FAIL=$FAIL"
+          [ "$FAIL" -eq 0 ] || exit 1
